@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 测测你是二战哪位萌将！</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #FFF8F0;
+            min-height: 100vh;
+            color: #4A3728;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 8px 32px rgba(255, 150, 100, 0.12);
+            border: 3px solid #FFE4C4;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: #FFD93D;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        .container::after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 120px;
+            height: 120px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+        
+        .start-page { text-align: center; position: relative; z-index: 1; }
+        .mascot {
+            font-size: 72px;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .start-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #E8734A;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .start-subtitle {
+            font-size: 15px;
+            color: #B8956A;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            text-align: left;
+            background: #FFF5E6;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 2;
+            color: #8B6F47;
+        }
+        .feature-list span { margin-right: 6px; }
+        .btn-main {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF8A5B, #E8734A);
+            color: #fff;
+            padding: 14px 48px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(232, 115, 74, 0.35);
+            transition: all 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232, 115, 74, 0.45); }
+        .btn-main:active { transform: scale(0.97); }
+        
+        .progress-area {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #F0E6D6;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD93D, #FF8A5B);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 0%;
+        }
+        .progress-text {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #C4A574;
+            font-weight: 600;
+        }
+        .question-box {
+            background: #FFF9F0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 2px dashed #FFD9A0;
+            position: relative;
+            z-index: 1;
+        }
+        .question-num {
+            display: inline-block;
+            background: #FFD93D;
+            color: #8B6914;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 600;
+            color: #5C4033;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .option {
+            background: #fff;
+            border: 2.5px solid #F5E6D0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #6B5344;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            background: #FFF0D6;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 13px;
+            color: #D4884A;
+            flex-shrink: 0;
+        }
+        .option:hover {
+            border-color: #FF8A5B;
+            background: #FFF5EE;
+            transform: translateX(4px);
+        }
+        .option:active { transform: scale(0.98); }
+        
+        .result-page { display: none; position: relative; z-index: 1; }
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-emoji {
+            font-size: 80px;
+            margin-bottom: 4px;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .result-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: #E8734A;
+            margin-bottom: 2px;
+        }
+        .result-title {
+            font-size: 15px;
+            color: #B8956A;
+            font-weight: 600;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+        .tag {
+            background: linear-gradient(135deg, #FFE4B5, #FFD9A0);
+            color: #8B6914;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .card {
+            background: #FFF9F0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 2px solid #FFE8CC;
+        }
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #D4884A;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #7A6250;
+        }
+        .blur-card {
+            position: relative;
+        }
+        .blur-card::after {
+            content: "🔒";
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-size: 24px;
+        }
+        .blur-card p {
+            filter: blur(3.5px);
+            user-select: none;
+        }
+        .cta-box {
+            background: linear-gradient(135deg, #FFF5E6, #FFE8D6);
+            border: 2.5px dashed #FF8A5B;
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .price-tag {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        .price-currency { font-size: 16px; color: #999; }
+        .price-num { font-size: 36px; font-weight: 800; color: #E8734A; }
+        .cta-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #5C4033;
+            margin-bottom: 10px;
+        }
+        .cta-list {
+            text-align: left;
+            font-size: 13px;
+            color: #8B7355;
+            line-height: 1.9;
+            margin-bottom: 16px;
+            padding-left: 8px;
+        }
+        .cta-list span { margin-right: 4px; }
+        .btn-small {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD93D, #FF8A5B);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(255, 138, 91, 0.3);
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+        .btn-small:hover { transform: translateY(-2px); }
+        
+        .hidden { display: none !important; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp 0.5s ease; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="startPage" class="start-page">
+            <div class="mascot">🎨⚔️🧸</div>
+            <div class="start-title">测测你是二战<br>哪位萌将！</div>
+            <div class="start-subtitle">10道题 · 搞怪人设 · 现代Cosplay指南</div>
+            <div class="feature-list">
+                <div><span>🎯</span> 10道脑洞选择题，测出你的隐藏名将属性</div>
+                <div><span>🎭</span> 附赠现代职场/生活Cosplay情景剧本</div>
+                <div><span>😂</span> 风格：可爱、搞怪、不保证科学</div>
+                <div><span>⚠️</span> 警告：结果可能过于真实，引起爆笑</div>
+            </div>
+            <button class="btn-main" onclick="startQuiz()">开始测试 ✨</button>
+        </div>
+
+        <div id="quizPage" class="hidden">
+            <div class="progress-area">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">第 1 题 / 共 10 题</div>
+            </div>
+            <div class="question-box">
+                <div class="question-num" id="questionNum">QUESTION 01</div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <div id="resultPage" class="result-page">
+            <div class="result-header">
+                <div class="result-emoji" id="resultEmoji"></div>
+                <div class="result-name" id="resultName"></div>
+                <div class="result-title" id="resultTitle"></div>
+            </div>
+            <div class="tags" id="resultTags"></div>
+            
+            <div class="card">
+                <h3>🍿 你的萌将画像</h3>
+                <p id="resultDesc"></p>
+            </div>
+
+            <div class="card blur-card">
+                <h3>🎬 现代Cosplay剧本</h3>
+                <p id="resultCosplay"></p>
+            </div>
+
+            <div class="card blur-card">
+                <h3>📖 你的生存小册子</h3>
+                <p id="resultManual"></p>
+            </div>
+
+            <div class="cta-box">
+                <div class="price-tag">
+                    <span class="price-currency">¥</span>
+                    <span class="price-num">0.5</span>
+                </div>
+                <div class="cta-title">🔓 解锁完整报告</div>
+                <div class="cta-list">
+                    <div><span>✅</span> 详细Cosplay情景剧本（800字）</div>
+                    <div><span>✅</span> 你的现代职场生存手册</div>
+                    <div><span>✅</span> 社交头像建议 + 朋友圈文案</div>
+                    <div><span>✅</span> 与其他名将的 compatibility 排名</div>
+                </div>
+                <button class="btn-small" onclick="shareResult()">📤 分享结果，解锁更多</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                text: "周一早上闹钟响了第5遍，你的第一反应是？",
+                options: [
+                    { text: "叼着牙刷冲出门，边跑边系领带", score: { Q: 1 } },
+                    { text: "优雅戴上墨镜，对镜子说'我会回来的'", score: { M: 1 } },
+                    { text: "把闹钟砸了，给所有人发语音骂街", score: { B: 1 } },
+                    { text: "冷静分析：睡过头25分钟=必须坐地铁", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "微信群有人发'收到请回复'，你的操作是？",
+                options: [
+                    { text: "立刻回一大段语音，从天气聊到国际局势", score: { Q: 1 } },
+                    { text: "只回'收到'，然后配图自己喝咖啡的照片", score: { M: 1 } },
+                    { text: "回复：收到你个XX！这种破事也@全员？", score: { B: 1 } },
+                    { text: "已读不回，私聊群主建议优化通知机制", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "点外卖时的你是？",
+                options: [
+                    { text: "不看价格，直接点最贵那家，加购所有配菜", score: { Q: 1 } },
+                    { text: "收藏10家，发朋友圈问吃哪家，最后吃泡面", score: { M: 1 } },
+                    { text: "给骑手打电话：20分钟不到我亲自去取并骂你", score: { B: 1 } },
+                    { text: "提前1小时点好，精确计算送达和会议间隙", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "朋友聚会选餐厅，你的风格是？",
+                options: [
+                    { text: "直接拍板：就去那家！我年轻时吃过三次！", score: { Q: 1 } },
+                    { text: "不说话，等大家都说完了再悠悠开口", score: { Mo: 1 } },
+                    { text: "吃啥吃！先去喝酒！不喝酒开什么会！", score: { B: 1 } },
+                    { text: "拿出Excel对比12家餐厅的评分距离人均", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "电梯里有人大声打电话，你会？",
+                options: [
+                    { text: "拍他肩膀递上雪茄：年轻人，慢慢来", score: { Q: 1 } },
+                    { text: "摘下墨镜盯着他看，直到他自动闭嘴", score: { M: 1 } },
+                    { text: "直接吼：你把这当战场指挥所吗？！", score: { B: 1 } },
+                    { text: "默默计算他的通话内容+音量=7楼被请下去", score: { D: 1 } }
+                ]
+            },
+            {
+                text: "你发朋友圈的频率和风格？",
+                options: [
+                    { text: "每天3条+，从早餐雪茄到深夜威士忌", score: { Q: 1 } },
+                    { text: "一月1条，必配精修照片和一句装X英文", score: { M: 1 } },
+                    { text: "很少发，一发就是脏话长文然后秒删", score: { B: 1 } },
+                    { text: "从不发，但给每条朋友圈做Excel统计", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "团建活动策划，你的方案是？",
+                options: [
+                    { text: "红酒雪茄品鉴会，讲完3小时二战历史", score: { Q: 1 } },
+                    { text: "战略演讲比赛，自己当评委不参赛", score: { M: 1 } },
+                    { text: "真人CS，但必须真打，见血才算输", score: { B: 1 } },
+                    { text: "沙盘推演+密室逃脱，每人写战后总结", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "你的衣柜里占比最高的是？",
+                options: [
+                    { text: "雪茄、礼帽、条纹西装", score: { Q: 1 } },
+                    { text: "墨镜、军大衣、擦得发亮的皮鞋", score: { M: 1 } },
+                    { text: "工装裤、皮靴、印着脏话的T恤", score: { B: 1 } },
+                    { text: "叠成豆腐块按颜色深浅排列的迷彩服", score: { Mo: 1 } }
+                ]
+            },
+            {
+                text: "给下属/朋友发一条指令，你会写？",
+                options: [
+                    { text: "我们将在海滩战斗，在街道战斗，绝不投降", score: { Q: 1 } },
+                    { text: "我回来了。准备就绪。开始行动。——署名", score: { M: 1 } },
+                    { text: "现在立刻马上动起来！你的懒惰让我恶心！", score: { B: 1 } },
+                    { text: "附件1：任务书12页；附件2：应急预案8页...", score: { L: 1 } }
+                ]
+            },
+            {
+                text: "遇到项目deadline提前，你的反应？",
+                options: [
+                    { text: "召集所有人开会，从国际局势分析到团队愿景", score: { Q: 1 } },
+                    { text: "不说话，缓缓戴上墨镜：我会回来的...带着方案", score: { M: 1 } },
+                    { text: "冲进办公室骂街，然后自己通宵做完", score: { B: 1 } },
+                    { text: "立刻重排计划表，精确到每小时的甘特图", score: { Mo: 1 } }
+                ]
+            }
+        ];
+
+        const results = {
+            Q: {
+                name: "温斯顿·丘吉尔",
+                title: "☕ 雪茄哲学家",
+                emoji: "🎩🍷",
+                tags: ["嘴炮王者", "酒精燃料", "永不下班"],
+                desc: "你的人生没有'小确幸'，只有'大场面'。你能在早餐时谈国际局势，在厕所里写演讲稿。你的字典里没有'低调'，只有'再来一根雪茄'。朋友们觉得你话太多，但关键时刻又真他妈靠谱。",
+                cosplay: "你是现代职场中的部门总监。周一晨会上，PPT还没翻页，你已经从二战经济局势讲到团队愿景。你左手咖啡右手电子烟，对着00后实习生说：'年轻人，我们正在经历至暗时刻——这个项目deadline提前了。'全会议室没人敢打断你，因为你知道得实在太多了。最后你总结：'我们不会投降，除非……中午外卖到了。'",
+                manual: "💡 生存建议：你的演讲天赋是核武器，但别在微信群发60秒语音方阵。学会在关键时刻闭嘴，效果反而更好。另外，雪茄可以换成棒棒糖，健康一点。"
+            },
+            M: {
+                name: "道格拉斯·麦克阿瑟",
+                title: "🕶️ 墨镜戏精",
+                emoji: "🕶️🎬",
+                tags: ["造型先赢", "慢半拍王", "金句制造机"],
+                desc: "你出场必须配BGM。你说话不多，但每一句都像电影台词。你喜欢等所有人都说完再开口，一开口就是全场焦点。你有严重的'延迟满足'——不是故意慢，是在等一个最帅的时机。",
+                cosplay: "你是公司年会的主持人。别人都慌慌张张cue流程，你缓缓走上台，摘下墨镜（室内），对着全场说：'我说过，我会回来的。'然后停顿5秒。全场安静。你接着说：'现在，让我们颁发年度最佳员工奖——获奖者是……'又停顿3秒。台下的HR已经急疯了，但你就是要把控节奏。最后你把奖杯递出去时，一定会补一句：'胜利不是替代方案。'（没人听懂但觉得很厉害）",
+                manual: "💡 生存建议：你的'墨镜时刻'很酷，但别在紧急会议上也来这套。学会区分'需要表演的时刻'和'需要效率的时刻'，不然容易被同事在背后叫'戏精'。"
+            },
+            B: {
+                name: "乔治·巴顿",
+                title: "💢 脏话永动机",
+                emoji: "🤬🏋️",
+                tags: ["暴脾气", "行动狂", "恨铁不成钢"],
+                desc: "你是个行走的肾上腺素。你看不得拖延、看不得矫情、看不得'我再想想'。你的关心方式很独特——越在乎谁，骂得越狠。你身边的朋友要么被你骂醒，要么被你骂跑。但你办事效率确实高，因为没人敢在你手下偷懒。",
+                cosplay: "你是健身房的私教。会员说'今天状态不好'，你直接吼：'状态不好？！战场上有状态不好这回事吗？！给我再做20个深蹲！'会员一边哭一边做，做完居然觉得'他妈的还真有效'。你晚上回家会给每个会员发微信：'今天表现不错——但下周再偷懒我就亲自去你家敲门。'你的学员流失率50%，但留下来的都是铁粉。",
+                manual: "💡 生存建议：你的执行力是天赋，但'骂人'不是唯一的沟通方式。试试把'你这做的什么垃圾'换成'这里可以更好，我来教你'，你的团队留存率会从50%涨到80%。"
+            },
+            L: {
+                name: "埃尔温·隆美尔",
+                title: "🧹 沙漠洁癖狂",
+                emoji: "📊✨",
+                tags: ["细节控", "强迫症", "沙盘推演王"],
+                desc: "你的办公桌比脸还干净，你的手机APP按颜色排列。你做计划会精确到分钟，出行会准备ABC三套方案。朋友们觉得你龟毛，但每次旅行/搬家/活动策划，最后都求你来做统筹。你讨厌混乱，但你更讨厌没有备用计划的混乱。",
+                cosplay: "你是朋友圈里的'旅行攻略之神'。别人出去玩是'说走就走'，你是'说做就做——先做37页攻略'。酒店要看12家对比，餐厅要提前预约，连去厕所的路线都要标记。朋友临时说'要不换个地方吃'，你瞬间瞳孔地震：'什么？！备用方案C里没有这个选项！'但你背包里永远有创可贴、充电宝、折叠伞、备用袜子——当全场手机没电时，你就是神。",
+                manual: "💡 生存建议：你的计划能力是无价之宝，但别因为Plan A改了0.1%就否定整个方案。学会接受'60分的好计划+立刻执行'比'100分的完美计划+永不开始'更有价值。"
+            },
+            Mo: {
+                name: "伯纳德·蒙哥马利",
+                title: "🐢 谨慎龟仙人",
+                emoji: "🛡️📉",
+                tags: ["稳扎稳打", "防守大师", "让我再想想"],
+                desc: "你信奉'不打无准备之仗'。别人3分钟决定的事，你要研究3天。但你一旦出手，成功率极高。你不喜欢冒险，更不喜欢被人催。你的座右铭是：'慢慢来，比较快。'——虽然别人觉得你只是慢。",
+                cosplay: "你是投资理财群的'定海神针'。群里每天有人喊'梭哈比特币'、'All in AI股'，你默默潜水。有人问'现在能买吗'，你回复：'我再观察一下。'三个月后，群友亏了一半，你缓缓晒出收益图——你根本没买。有人问秘诀，你说：'我研究了38个指标，发现还没到时候。'全场沉默。然后你补了一句：'但我买了国债。'大家想骂你，但看着正收益，又骂不出口。",
+                manual: "💡 生存建议：你的谨慎救过你很多次，但也让你错过了不少机会。设定一个'决策Deadline'：小决定10分钟，大决定1天。时间一到必须拍板，别让'再想想'变成'永远不做'。"
+            },
+            D: {
+                name: "夏尔·戴高乐",
+                title: "🗼 孤高傲世",
+                emoji: "🦅🏰",
+                tags: ["独狼", "高冷", "你们不懂"],
+                desc: "你天生不合群，但不是因为社交障碍，是因为你真的觉得别人想法太幼稚。你不喜欢解释，喜欢直接做。你有强烈的'被误解的天才'情结。朋友不多，但每一个都是铁磁。你最烦听到的话是：'大家都这么做。'",
+                cosplay: "你是创业公司的CTO。产品经理第5次改需求，你冷冷地说：'这不合理。'然后直接按自己的方案写代码。开会时你不说话，除非有人提了一个蠢方案——这时你会站起来，用10分钟证明为什么这是蠢方案，然后坐下，全场鸦雀无声。老板想开除你，但发现核心代码全是你写的。最后你辞职了，自己做了个项目，三个月后融了A轮。前同事们默默关注了你的公众号，发现你已经不回复任何前同事消息了。",
+                manual: "💡 生存建议：你的独立思考和执行力是稀有天赋，但'不解释'不等于'高效'。偶尔花5分钟说明'为什么这样做'，能让你少树敌80%。天才也需要盟友，除非你打算一辈子单打独斗。"
+            }
+        };
+
+        let currentQ = 0;
+        let scores = { Q: 0, M: 0, B: 0, L: 0, Mo: 0, D: 0 };
+
+        function startQuiz() {
+            document.getElementById('startPage').classList.add('hidden');
+            document.getElementById('quizPage').classList.remove('hidden');
+            document.getElementById('quizPage').classList.add('fade-in');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('questionNum').textContent = `QUESTION ${String(currentQ + 1).padStart(2, '0')}`;
+            document.getElementById('questionText').textContent = q.text;
+            document.getElementById('progressText').textContent = `第 ${currentQ + 1} 题 / 共 ${questions.length} 题`;
+            document.getElementById('progressFill').style.width = `${(currentQ / questions.length) * 100}%`;
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+                div.onclick = () => selectOption(idx);
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(idx) {
+            const q = questions[currentQ];
+            const opt = q.options[idx];
+            
+            for (let key in opt.score) {
+                scores[key] += opt.score[key];
+            }
+            
+            currentQ++;
+            if (currentQ >= questions.length) {
+                showResult();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizPage').classList.add('hidden');
+            document.getElementById('resultPage').style.display = 'block';
+            document.getElementById('resultPage').classList.add('fade-in');
+            document.getElementById('progressFill').style.width = '100%';
+            
+            let maxScore = -1;
+            let winner = 'Q';
+            for (let key in scores) {
+                if (scores[key] > maxScore) {
+                    maxScore = scores[key];
+                    winner = key;
+                }
+            }
+            
+            const r = results[winner];
+            document.getElementById('resultEmoji').textContent = r.emoji;
+            document.getElementById('resultName').textContent = r.name;
+            document.getElementById('resultTitle').textContent = r.title;
+            
+            const tagsContainer = document.getElementById('resultTags');
+            tagsContainer.innerHTML = r.tags.map(t => `<span class="tag">${t}</span>`).join('');
+            
+            document.getElementById('resultDesc').textContent = r.desc;
+            document.getElementById('resultCosplay').textContent = r.cosplay;
+            document.getElementById('resultManual').textContent = r.manual;
+        }
+
+        function shareResult() {
+            const name = document.getElementById('resultName').innerText;
+            const title = document.getElementById('resultTitle').innerText;
+            const text = `🎨我测出来是【${name}】${title}！\n\n你也来测测你是哪位二战萌将？👇\n\n[你的测试链接]\n\n🔓 完整报告私信我，0.5元解锁～`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('✅ 文案已复制！\n\n去发朋友圈/小红书，让更多人来做测试吧！\n\n有人私信你后，收0.5元发完整报告即可。');
+                });
+            } else {
+                alert(text);
+            }
+        }
+    </script>
+</body>
+</html>
